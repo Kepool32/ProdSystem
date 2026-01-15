@@ -1,0 +1,120 @@
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  border: 2px solid transparent;
+  min-width: 320px;
+  max-width: 400px;
+  position: relative;
+  cursor: pointer;
+  animation: slideInBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 10000;
+  margin-bottom: 0.75rem;
+}
+
+.notification-success {
+  border-left: 4px solid #10b981;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+}
+
+.notification-error {
+  border-left: 4px solid var(--danger-color);
+  background: linear-gradient(135deg, #ffffff 0%, #fee2e2 100%);
+  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.3);
+  border-color: var(--danger-color);
+}
+
+.notification-error .notification-message {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.notification-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  animation: bounce 0.6s ease-in-out;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-message {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.notification-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+@keyframes slideInBounce {
+  0% {
+    transform: translateX(400px) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-10px) scale(1.05);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .notification {
+    min-width: 280px;
+    max-width: calc(100vw - 2rem);
+    padding: 0.875rem 1rem;
+  }
+  
+  .notification-message {
+    font-size: 0.875rem;
+  }
+}

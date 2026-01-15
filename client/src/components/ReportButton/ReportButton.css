@@ -1,0 +1,35 @@
+.report-button-container {
+  animation: fadeInScale 0.4s ease-out backwards;
+  animation-delay: 0.25s;
+}
+
+.btn-report {
+  width: 100%;
+  padding: 1.125rem 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  position: relative;
+}
+
+.btn-report::after {
+  content: '📄';
+  margin-left: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.report-hint {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.report-hint::before {
+  content: '💡';
+  font-size: 1rem;
+}
